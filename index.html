@@ -13,7 +13,7 @@ section:not(.hero){padding:clamp(38px,6vh,80px) 0}.eyebrow{margin-bottom:8px}h2{
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.motion .reveal:not(.shown){opacity:1;transform:none}}
 </style></head><body>
 <header><nav class="wrap" aria-label="Main navigation"><a class="logo" href="#home">K<span>.</span></a><div class="links" id="links"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#achievements">Achievements</a><a href="#contact">Contact</a></div><div><button class="round" id="theme" aria-label="Switch theme">☾</button> <button class="round menu" id="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="links">☰</button></div></nav></header>
-<main><section class="hero" id="home"><div class="wrap"><div class="hero-grid"><div class="hero-copy"><div class="badge">♧ &nbsp; Data Analytics &amp; Software Development</div><h1>Komal <em>Patel</em></h1><p class="role">Data Analytics M.Sc. Student | Software Developer | Aspiring AI Engineer</p><p class="intro">Turning data into insights and ideas into impact — through analytics, engineering and innovation.</p><div class="chips"><span class="chip">Python</span><span class="chip">Java</span><span class="chip">SQL</span></div><div class="actions"><a class="btn primary" href="assets/komal-patel-resume.pdf" download>↓ &nbsp;Download Resume</a><a class="btn" href="#projects">Explore My Projects →</a></div><div class="social"><a href="https://github.com/Komal0patel" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://suprada-sage.vercel.app/" target="_blank" rel="noopener noreferrer">Live Project ↗</a></div></div>
+<main><section class="hero" id="home"><div class="wrap"><div class="hero-grid"><div class="hero-copy"><div class="badge">♧ &nbsp; Data Analytics &amp; Software Development</div><h1>Komal <em>Patel</em></h1><p class="role">Data Analytics M.Sc. Student | Software Developer | Aspiring AI Engineer</p><p class="intro">Turning data into insights and ideas into impact — through analytics, engineering and innovation.</p><div class="chips"><span class="chip">Python</span><span class="chip">Java</span><span class="chip">SQL</span></div><div class="actions"><a class="btn primary" id="resume-download" href="assets/komal-patel-resume.pdf" download="KomalPatelResume.pdf">↓ &nbsp;Download Resume</a><a class="btn" href="#projects">Explore My Projects →</a></div><div class="social"><a href="https://github.com/Komal0patel" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://suprada-sage.vercel.app/" target="_blank" rel="noopener noreferrer">Live Project ↗</a></div></div>
 <div class="portrait-wrap"><div class="portrait"><img src="assets/komal-patel.webp" alt="Portrait of Komal Patel" width="1100" height="1100"></div><svg class="botanical" viewBox="0 0 120 240" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M18 234Q70 140 91 10M49 171Q10 153 16 116q36 6 33 55ZM59 142q44-6 51-41-37 0-51 41ZM69 107Q31 93 34 60q33 8 35 47ZM79 75q34-5 39-36-28 0-39 36ZM88 37Q71 15 88 2q17 15 0 35Z"/></svg><div class="label">Based in<b>Bengaluru, India</b></div></div></div><div class="hero-foot"><span>Portfolio / Komal Patel</span><a href="#skills">Scroll to explore ↓</a></div></div></section>
 <section id="skills"><div class="wrap"><div class="eyebrow">01 / Capabilities</div><h2>Technical Skills</h2><div class="grid three">
 <article class="card reveal"><div class="symbol">↗</div><h3>Analytics &amp; Machine Learning</h3><div class="tags">Python|SQL|Pandas|Scikit-learn|Power BI|ETL|Time-series Forecasting|Statistics|Predictive Modelling</div></article>
@@ -36,4 +36,33 @@ section:not(.hero){padding:clamp(38px,6vh,80px) 0}.eyebrow{margin-bottom:8px}h2{
 const root=document.documentElement,t=document.querySelector('#theme'),m=document.querySelector('#menu'),n=document.querySelector('#links');function sync(){t.textContent=root.dataset.theme==='dark'?'☀':'☾';t.setAttribute('aria-label',root.dataset.theme==='dark'?'Switch to light mode':'Switch to dark mode')}sync();t.onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}sync()};function closeMenu(){n.classList.remove('open');m.setAttribute('aria-expanded','false')}m.onclick=()=>{m.setAttribute('aria-expanded',String(n.classList.toggle('open')))};n.querySelectorAll('a').forEach(a=>a.onclick=closeMenu);document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});document.addEventListener('click',e=>{if(!e.target.closest('header'))closeMenu()});document.querySelector('#year').textContent=new Date().getFullYear();
 document.querySelectorAll('.tags').forEach(el=>{let items=el.textContent.split('|');el.textContent='';items.forEach(v=>{let s=document.createElement('span');s.className='tag';s.textContent=v;el.append(s)})});
 if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('shown');o.unobserve(e.target)}}),{threshold:.05});document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*70+'ms';o.observe(el)});root.classList.add('motion')}
-</script></body></html>
+</script>
+<style>
+#resume-preview{width:min(900px,94vw);height:min(850px,90dvh);max-width:94vw;max-height:90dvh;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);box-shadow:0 20px 70px #0004}
+#resume-preview[open]{display:flex;flex-direction:column}
+#resume-preview::backdrop{background:#102a2399;backdrop-filter:blur(3px)}
+.resume-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;flex-wrap:wrap}
+.resume-bar h2{font-size:24px;margin:0}
+.resume-bar button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 12px}
+#resume-frame{width:100%;flex:1;min-height:0;border:0;background:#ddd}
+.resume-links{padding:10px 18px;display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+.resume-links a{text-decoration:underline}
+</style>
+<dialog id="resume-preview" aria-labelledby="resume-title">
+<div class="resume-bar"><h2 id="resume-title">Komal Patel Resume</h2><button type="button" id="close-resume">Close</button></div>
+<iframe id="resume-frame" title="Komal Patel resume PDF"></iframe>
+<div class="resume-links"><a href="assets/komal-patel-resume.pdf" target="_blank" rel="noopener">Open PDF in a new tab</a><a href="assets/komal-patel-resume.pdf" download="KomalPatelResume.pdf">Download PDF</a></div>
+</dialog>
+<script>
+const resumeDialog=document.getElementById('resume-preview');
+const resumeFrame=document.getElementById('resume-frame');
+document.getElementById('resume-download').addEventListener('click',()=>{
+ if(typeof resumeDialog.showModal==='function'){
+  if(!resumeFrame.getAttribute('src')) resumeFrame.src='assets/komal-patel-resume.pdf';
+  resumeDialog.showModal();
+ }
+});
+document.getElementById('close-resume').addEventListener('click',()=>resumeDialog.close());
+resumeDialog.addEventListener('click',e=>{if(e.target===resumeDialog)resumeDialog.close()});
+</script>
+</body></html>
