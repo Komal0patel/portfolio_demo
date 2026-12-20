@@ -2,7 +2,7 @@
 
 A responsive personal portfolio showcasing Komal Patel's work in data analytics, software development and artificial intelligence.
 
-**Live website:** [Visit the portfolio](https://komal0patel.github.io/portfolio_demo/)
+**Live website:** [https://komal0patel.github.io/portfolio_demo/](https://komal0patel.github.io/portfolio_demo/)
 
 ## About
 
